@@ -1,0 +1,19 @@
+:root { --bg: #f3f6fb; --card: #ffffff; --ink: #17233c; --accent: #1f46ad; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141b2b; --card: #1d2740; --ink: #e8edf7; --accent: #a9c1ff; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 56rem; padding: 1rem; background: var(--bg); color: var(--ink); font: 1.05rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* Off-screen rather than display:none, so the link can still receive focus. */
+.skip { position: absolute; left: -999rem; }
+.skip:focus { position: static; }
+nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; list-style: none; }
+section { padding-top: 2rem; }
+h1 { font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.15; margin: 0 0 1rem; }
+h3 { margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.cards article { height: 100%; padding: 1.25rem; background: var(--card); border-top: 4px solid var(--accent); }
+.category { margin: .25rem 0; color: var(--accent); font-weight: 600; }
+footer { margin-top: 3rem; }
